@@ -1,0 +1,1262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رزومه شخصی</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="{% static 'images/logo.ico' %}" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+  <!--
+    - persian font link
+  -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazir-font@30.1.0/dist/font-face.css">
+</head>
+
+<body>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          {% if profile and profile.avatar %}
+          <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}" width="80">
+          {% else %}
+          <img src="{% static 'images/my-avatar.png' %}" alt="Avatar" width="80">
+          {% endif %}
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="{{ profile.name|default:'احمد محمدی' }}">{{ profile.name|default:'احمد محمدی' }}</h1>
+
+          <p class="title">{{ profile.title|default:'توسعه‌دهنده وب' }}</p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>نمایش اطلاعات تماس</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">ایمیل</p>
+
+              <a href="mailto:{{ profile.email|default:'ahmad@example.com' }}" class="contact-link">{{ profile.email|default:'ahmad@example.com' }}</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">تلفن</p>
+
+              <a href="tel:{{ profile.phone|default:'+989123456789' }}" class="contact-link">{{ profile.phone|default:'+98 912 345 6789' }}</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">تاریخ تولد</p>
+
+              <time datetime="1990-05-15">{{ profile.birthday|default:'۱۵ اردیبهشت ۱۳۶۹' }}</time>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">آدرس</p>
+
+              <address>{{ profile.location|default:'تهران، ایران' }}</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="{{ profile.facebook_url|default:'#' }}" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="{{ profile.twitter_url|default:'#' }}" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="{{ profile.instagram_url|default:'#' }}" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link>درباره من</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>رزومه</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>نمونه کارها</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>بلاگ</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>تماس با من</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="درباره من">
+
+        <header>
+          <h2 class="h2 article-title">درباره من</h2>
+        </header>
+
+        <section class="about-text">
+          {% if profile and profile.about_text %}
+            {{ profile.about_text|linebreaks }}
+          {% else %}
+          <p>
+            من مدیر خلاق و طراح UI/UX از تهران، ایران هستم که در زمینه توسعه وب و رسانه‌های چاپی فعالیت می‌کنم.
+            من از تبدیل مشکلات پیچیده به طراحی‌های ساده، زیبا و کاربردی لذت می‌برم.
+          </p>
+
+          <p>
+            کار من ساخت وب‌سایت‌هایی است که هم کاربردی و هم جذاب باشند.
+            علاوه بر این، من به محصول شما شخصیت می‌دهم و مطمئن می‌شوم که چشم‌نواز و آسان برای استفاده باشد.
+          </p>
+          {% endif %}
+        </section>
+
+
+        <!--
+          - service
+        -->
+
+        <section class="service">
+
+          <h3 class="h3 service-title">چه کاری انجام می‌دهم</h3>
+
+          <ul class="service-list">
+
+            {% for service in services %}
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                {% if service.icon %}
+                <img src="{{ service.icon.url }}" alt="{{ service.title }}" width="40">
+                {% else %}
+                <img src="{% static 'images/icon-design.svg' %}" alt="{{ service.title }}" width="40">
+                {% endif %}
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">{{ service.title }}</h4>
+
+                <p class="service-item-text">
+                  {{ service.description }}
+                </p>
+              </div>
+
+            </li>
+            {% empty %}
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="{% static 'images/icon-design.svg' %}" alt="design icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">طراحی وب</h4>
+
+                <p class="service-item-text">
+                  طراحی مدرن و با کیفیت بالا که در سطح حرفه‌ای انجام می‌شود.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="{% static 'images/icon-dev.svg' %}" alt="Web development icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">توسعه وب</h4>
+
+                <p class="service-item-text">
+                  توسعه سایت با کیفیت بالا در سطح حرفه‌ای.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="{% static 'images/icon-app.svg' %}" alt="mobile app icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">اپلیکیشن موبایل</h4>
+
+                <p class="service-item-text">
+                  توسعه حرفه‌ای اپلیکیشن برای iOS و Android.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="{% static 'images/icon-photo.svg' %}" alt="camera icon" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">عکاسی</h4>
+
+                <p class="service-item-text">
+                  من عکس‌های با کیفیت بالا از هر دسته‌ای را با قیمت حرفه‌ای می‌گیرم.
+                </p>
+              </div>
+
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials
+        -->
+
+        <section class="testimonials">
+
+          <h3 class="h3 testimonials-title">نظرات</h3>
+
+          <ul class="testimonials-list has-scrollbar">
+
+            {% for testimonial in testimonials %}
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  {% if testimonial.avatar %}
+                  <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.name }}" width="60" data-testimonials-avatar>
+                  {% else %}
+                  <img src="{% static 'images/avatar-1.png' %}" alt="{{ testimonial.name }}" width="60" data-testimonials-avatar>
+                  {% endif %}
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>{{ testimonial.name }}</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    {{ testimonial.text }}
+                  </p>
+                </div>
+
+              </div>
+            </li>
+            {% empty %}
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+
+                <figure class="testimonials-avatar-box">
+                  <img src="{% static 'images/avatar-1.png' %}" alt="Daniel lewis" width="60" data-testimonials-avatar>
+                </figure>
+
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>دانیل لوئیس</h4>
+
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    احمد کار عالی انجام داد و محصول نهایی دقیقاً همان چیزی بود که من به دنبالش بودم. او واقعاً به جزئیات توجه می‌کند.
+                  </p>
+                </div>
+
+              </div>
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - testimonials modal
+        -->
+
+        <div class="modal-container" data-modal-container>
+
+          <div class="overlay" data-overlay></div>
+
+          <section class="testimonials-modal">
+
+            <button class="modal-close-btn" data-modal-close-btn>
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <div class="modal-img-wrapper">
+              <figure class="modal-avatar-box">
+                <img src="{% static 'images/avatar-1.png' %}" alt="Daniel lewis" width="80" data-modal-img>
+              </figure>
+
+              <img src="{% static 'images/icon-quote.svg' %}" alt="quote icon">
+            </div>
+
+            <div class="modal-content">
+
+              <h4 class="h3 modal-title" data-modal-title>دانیل لوئیس</h4>
+
+              <time datetime="2021-06-14">۱۴ خرداد، ۱۴۰۰</time>
+
+              <div data-modal-text>
+                <p>
+                  احمد کار عالی انجام داد و محصول نهایی دقیقاً همان چیزی بود که من به دنبالش بودم.
+                </p>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!--
+          - clients
+        -->
+
+        <section class="clients">
+
+          <h3 class="h3 clients-title">مشتریان</h3>
+
+          <ul class="clients-list has-scrollbar">
+
+            {% for client in clients %}
+            <li class="clients-item">
+              <a href="#">
+                {% if client.logo %}
+                <img src="{{ client.logo.url }}" alt="{{ client.name }}">
+                {% else %}
+                <img src="{% static 'images/logo-1-color.png' %}" alt="{{ client.name }}">
+                {% endif %}
+              </a>
+            </li>
+            {% empty %}
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-1-color.png' %}" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-2-color.png' %}" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-3-color.png' %}" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-4-color.png' %}" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-5-color.png' %}" alt="client logo">
+              </a>
+            </li>
+
+            <li class="clients-item">
+              <a href="#">
+                <img src="{% static 'images/logo-6-color.png' %}" alt="client logo">
+              </a>
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="رزومه">
+
+        <header>
+          <h2 class="h2 article-title">رزومه</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">تحصیلات</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            {% for edu in education %}
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">{{ edu.title }}</h4>
+
+              <span>{{ edu.start_date }} — {{ edu.end_date }}</span>
+
+              <p class="timeline-text">
+                {{ edu.description }}
+              </p>
+
+            </li>
+            {% empty %}
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">دانشگاه تهران</h4>
+
+              <span>۱۳۸۸ — ۱۳۹۲</span>
+
+              <p class="timeline-text">
+                کارشناسی مهندسی کامپیوتر
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">دانشگاه شریف</h4>
+
+              <span>۱۳۹۲ — ۱۳۹۴</span>
+
+              <p class="timeline-text">
+                کارشناسی ارشد مهندسی نرم‌افزار
+              </p>
+
+            </li>
+            {% endfor %}
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">تجربه</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            {% for exp in experiences %}
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">{{ exp.title }}</h4>
+
+              <span>{{ exp.start_date }} — {{ exp.end_date }}</span>
+
+              <p class="timeline-text">
+                {{ exp.description }}
+              </p>
+
+            </li>
+            {% empty %}
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">طراح خلاق</h4>
+
+              <span>۱۳۹۴ — حال حاضر</span>
+
+              <p class="timeline-text">
+                طراحی و توسعه وب‌سایت‌های مدرن و کاربرپسند
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">توسعه‌دهنده وب</h4>
+
+              <span>۱۳۹۲ — ۱۳۹۴</span>
+
+              <p class="timeline-text">
+                توسعه اپلیکیشن‌های وب با استفاده از تکنولوژی‌های مدرن
+              </p>
+
+            </li>
+            {% endfor %}
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">مهارت‌های من</h3>
+
+          <ul class="skills-list content-card">
+
+            {% for skill in skills %}
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">{{ skill.name }}</h5>
+                <data value="{{ skill.percentage }}">{{ skill.percentage }}%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: {{ skill.percentage }}%"></div>
+              </div>
+
+            </li>
+            {% empty %}
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">طراحی وب</h5>
+                <data value="80">80%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 80%"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">طراحی گرافیک</h5>
+                <data value="70">70%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">برندینگ</h5>
+                <data value="90">90%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 90%"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">وردپرس</h5>
+                <data value="50">50%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 50%"></div>
+              </div>
+
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+      <article class="portfolio" data-page="نمونه کارها">
+
+        <header>
+          <h2 class="h2 article-title">نمونه کارها</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn>همه</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>طراحی وب</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>اپلیکیشن</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>توسعه وب</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>انتخاب دسته‌بندی</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item>همه</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>طراحی وب</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>اپلیکیشن</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>توسعه وب</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list">
+
+            {% for project in projects %}
+            <li class="project-item  active" data-filter-item data-category="{{ project.category }}">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  {% if project.image %}
+                  <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                  {% else %}
+                  <img src="{% static 'images/project-1.jpg' %}" alt="{{ project.title }}" loading="lazy">
+                  {% endif %}
+                </figure>
+
+                <h3 class="project-title">{{ project.title }}</h3>
+
+                <p class="project-category">{{ project.get_category_display }}</p>
+
+              </a>
+            </li>
+            {% empty %}
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-1.jpg' %}" alt="finance" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">مالی</h3>
+
+                <p class="project-category">طراحی وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-2.png' %}" alt="orizon" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">اوریزون</h3>
+
+                <p class="project-category">طراحی وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-3.jpg' %}" alt="fundo" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">فاندو</h3>
+
+                <p class="project-category">طراحی وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="applications">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-4.png' %}" alt="brawlhalla" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">براولهالا</h3>
+
+                <p class="project-category">اپلیکیشن</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-5.png' %}" alt="dsm." loading="lazy">
+                </figure>
+
+                <h3 class="project-title">دی‌اس‌ام</h3>
+
+                <p class="project-category">طراحی وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-6.png' %}" alt="metaspark" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">متااسپارک</h3>
+
+                <p class="project-category">طراحی وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-7.png' %}" alt="summary" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">خلاصه</h3>
+
+                <p class="project-category">توسعه وب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="applications">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-8.jpg' %}" alt="task manager" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">مدیریت وظایف</h3>
+
+                <p class="project-category">اپلیکیشن</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="{% static 'images/project-9.png' %}" alt="arrival" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">ورود</h3>
+
+                <p class="project-category">توسعه وب</p>
+
+              </a>
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <article class="blog" data-page="بلاگ">
+
+        <header>
+          <h2 class="h2 article-title">بلاگ</h2>
+        </header>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            {% for post in blog_posts %}
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  {% if post.image %}
+                  <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+                  {% else %}
+                  <img src="{% static 'images/blog-1.jpg' %}" alt="{{ post.title }}" loading="lazy">
+                  {% endif %}
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">{{ post.category }}</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:'d F Y' }}</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">{{ post.title }}</h3>
+
+                  <p class="blog-text">
+                    {{ post.excerpt }}
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+            {% empty %}
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-1.jpg' %}" alt="Design conferences in 2022" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">کنفرانس‌های طراحی در سال ۲۰۲۲</h3>
+
+                  <p class="blog-text">
+                    وریتاس اکوزانتیوم دولور سیت آمت، سوسپیت، نیسی ول، پلاسرات فاوسیبوس اک دولور اوگو.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-2.jpg' %}" alt="Best fonts every designer" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">بهترین فونت‌ها برای هر طراح</h3>
+
+                  <p class="blog-text">
+                    سد یوت پرسپیسیاتیس، اوند اومنیس ایست ناتوس ارور سیت ولوپتاتم.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-3.jpg' %}" alt="Design digest #80" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">خلاصه طراحی #۸۰</h3>
+
+                  <p class="blog-text">
+                    اکسپتور سینت اوکائکات کوپیداتات نون پرویدنت، سانت این کولپا کوی.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-4.jpg' %}" alt="UI interactions of the week" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">تعاملات UI هفته</h3>
+
+                  <p class="blog-text">
+                    دوئیس آوت ایرور این ولوپتات ولیت اسه سیلوم دولور یو فوگیات.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-5.jpg' %}" alt="The forgotten art of spacing" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">هنر فراموش شده فاصله‌گذاری</h3>
+
+                  <p class="blog-text">
+                    نولا پاریاتور اکسپت سینت اوکائکات کوپیداتات نون پرویدنت، سیمیلار سانت این کولپا.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="{% static 'images/blog-6.jpg' %}" alt="Design digest #79" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">طراحی</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">۲۳ فوریه، ۲۰۲۲</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">خلاصه طراحی #۷۹</h3>
+
+                  <p class="blog-text">
+                    اکسپتور سینت اوکائکات کوپیداتات نون پرویدنت، سانت این کولپا کوی اوفیسیا دسرونت مولیت.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="تماس با من">
+
+        <header>
+          <h2 class="h2 article-title">تماس با من</h2>
+        </header>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.5651251294!2d51.3893!3d35.6892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e00491ff3dcd9%3A0xf0b3697c567024bc!2sTehran%2C%20Iran!5e0!3m2!1sen!2s!4v1647608789441!5m2!1sen!2s"
+              width="400" height="300" loading="lazy"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">فرم تماس</h3>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form action="{% url 'home' %}" method="post" class="form" data-form>
+            {% csrf_token %}
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="نام و نام خانوادگی" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="آدرس ایمیل" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="پیام شما" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>ارسال پیام</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="{% static 'js/app.js' %}"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
